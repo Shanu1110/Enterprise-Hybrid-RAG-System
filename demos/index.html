@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Interactive AI engineering demos by Shanu Kumar Manglam">
+<title>AI Project Demos · Shanu Kumar Manglam</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1416;--panel:#152024;--border:#33454a;--text:#eff7f4;--muted:#abc1bb;--mint:#92f3cf;--dark:#0d3125;--warn:#ffcc95}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.6 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:26px 20px 64px}header{border:1px solid var(--border);background:radial-gradient(ellipse at 95% 0,#254d47,transparent 70%),linear-gradient(112deg,#152527,#151d29);padding:clamp(22px,5vw,48px);border-radius:22px}h1,h2,h3,p{margin:.35em 0}h1{font-size:clamp(2rem,6vw,4rem);letter-spacing:-.05em;line-height:1.05}h2{font-size:1.75rem;letter-spacing:-.035em}h3{font-size:1.08rem}a{color:var(--mint)}small,.sub{color:var(--muted)}.up{font-size:.84rem;letter-spacing:.08em;text-transform:uppercase;font-weight:750;color:var(--mint)}header .sub{max-width:55ch}nav{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 16px}nav a{display:inline-flex;padding:8px 13px;border-radius:9px;border:1px solid var(--border);text-decoration:none;color:var(--text);font-weight:650}nav a[aria-current=page]{background:var(--mint);border-color:var(--mint);color:var(--dark)}.panel{padding:clamp(16px,3.4vw,31px);background:var(--panel);border:1px solid var(--border);border-radius:18px}.panel[hidden]{display:none}.top{display:flex;gap:10px;align-items:start;justify-content:space-between;flex-wrap:wrap}.controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin-top:14px}label{display:grid;gap:4px;font-weight:650;flex:1;min-width:215px}button,input,select{font:inherit;border-radius:8px;padding:8px 11px}input,select{color:var(--text);background:var(--bg);border:1px solid var(--border);width:100%}button{font-weight:750;background:var(--mint);color:var(--dark);border:1px solid var(--mint);cursor:pointer}button.secondary{background:transparent;color:var(--text);border-color:var(--border)}button:disabled{opacity:.44;cursor:default}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--warn);outline-offset:3px}.output{margin-top:18px;padding:13px 16px;border:1px solid var(--border);border-radius:11px;background:var(--bg)}.output:empty{display:none}.output p{overflow-wrap:anywhere}.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));margin-top:9px}.tile{margin:0;padding:10px 12px;border:1px solid var(--border);border-radius:9px}.tile b{display:block;color:var(--mint);font-size:1.16rem}.evidence{padding:8px 0;border-top:1px solid var(--border)}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:5px 11px;border-bottom:1px solid var(--border)}.badge{font-weight:750;color:var(--mint)}.warn{color:var(--warn)}footer{margin-top:20px}.quiz-options{margin:12px 0}.quiz-options label{display:flex;flex-direction:row;align-items:center;min-width:0;margin-top:7px;font-weight:500}.quiz-options input{width:auto;accent-color:var(--mint)}
+</style>
+</head>
+<body>
+<main>
+<header><div class="up">Shanu Kumar Manglam · Portfolio</div><h1>AI Project Demos</h1><p class="sub">Try hybrid retrieval, review a supplier decision, take a patient education quiz, or inspect a predictive maintenance result.</p></header>
+<nav aria-label="Project demos">
+<a href="#rag">Enterprise Hybrid RAG</a><a href="#supplier">Supplier Intelligence</a><a href="#healthbot">HealthBot</a><a href="#predictguard">PredictGuard AI</a>
+</nav>
+<section id="rag" class="panel">
+<div class="top"><h2>Enterprise Hybrid RAG</h2><a href="https://github.com/Shanu1110/Enterprise-Hybrid-RAG-System" target="_blank" rel="noopener noreferrer">GitHub repository</a></div>
+<p class="sub">Search five fictional policies. This browser demo fuses BM25 and synonym-based rankings with reciprocal rank fusion, then returns a cited excerpt.</p>
+<form id="rag-form" class="controls"><label>Question<input id="query" maxlength="160" required value="When must I report a lost device?"></label><button>Retrieve evidence</button></form>
+<div class="controls"><button type="button" class="secondary preset" data-query="How do I claim a business expense?">Expense claim</button><button type="button" class="secondary preset" data-query="Who can approve production access?">Production access</button><button type="button" class="secondary preset" data-query="What is the weather in Kolkata?">Unanswerable query</button></div>
+<div id="rag-result" class="output" aria-live="polite"></div>
+</section>
+<section id="supplier" class="panel" hidden>
+<div class="top"><h2>Supplier Intelligence</h2><a href="https://github.com/Shanu1110/Supplier-Intelligence-Agentic-System" target="_blank" rel="noopener noreferrer">GitHub repository</a></div>
+<p class="sub">Select a fictional ERP case, inspect the rule and policy evidence, then act as the human reviewer in this local simulation.</p>
+<div class="controls"><label>Supplier scenario<select id="supplier-case"><option value="clear">SUP-001 · Clear screening</option><option value="match">SUP-002 · Screening match</option><option value="unknown">SUP-003 · Screening unknown</option><option value="overdue">Sample · High overdue balance</option></select></label><button id="assess">Run assessment</button></div>
+<div id="supplier-result" class="output" aria-live="polite"></div>
+<div class="controls"><button id="approve" disabled>Approve</button><button id="reject" class="secondary" disabled>Reject</button></div>
+<p id="decision" aria-live="polite"></p>
+</section>
+<section id="healthbot" class="panel" hidden>
+<div class="top"><h2>HealthBot</h2><a href="https://github.com/Shanu1110/HealthBot-Patient-Education-Assistant" target="_blank" rel="noopener noreferrer">GitHub repository</a></div>
+<p class="sub">Read one of two fixed patient education summaries and check your understanding. This sample lesson has no field for personal health information.</p>
+<div class="controls"><label>Lesson<select id="health-topic"><option value="visit">Preparing for an appointment</option><option value="followup">Before leaving an appointment</option></select></label></div>
+<div id="health-summary" class="output"></div>
+<form id="quiz"><fieldset class="quiz-options" id="quiz-options"></fieldset><button>Check answer</button></form>
+<div id="quiz-result" class="output" aria-live="polite"></div>
+</section>
+<section id="predictguard" class="panel" hidden>
+<div class="top"><h2>PredictGuard AI</h2><a href="https://github.com/Shanu1110/PredictGuard-AI" target="_blank" rel="noopener noreferrer">GitHub repository</a></div>
+<p class="sub">Replay recorded scores from the tuned LightGBM model on synthetic machine readings. Change the threshold to see how the alert decision changes.</p>
+<div class="controls"><label>Sample<select id="machine"></select></label><label>Alert threshold <span id="threshold-label"></span><input id="threshold" type="range" min="0" max="1" step="0.01" value="0.5"></label></div>
+<div id="machine-result" class="output" aria-live="polite"></div>
+<p class="sub">Benchmark from the project’s previously inspected synthetic holdout. Use these scores as a portfolio demonstration.</p>
+<div id="benchmark" class="grid"></div>
+</section>
+<footer><a href="https://shanu1110.github.io/Portfolio-Shanu/" target="_blank" rel="noopener noreferrer">Shanu’s portfolio</a></footer>
+</main>
+<script id="model-data" type="application/json">{"model":"LightGBM\\T1","threshold":0.5,"metrics":{"average_precision":0.9029987899132601,"precision":0.9827586206896551,"recall":0.8382352941176471,"f1":0.9047619047619048,"f2":0.8636363636363636,"brier_score":0.0069090112738702395,"true_positives":57,"false_positives":1,"false_negatives":11,"true_negatives":1931},"samples":[{"name":"Nominal operation","score":0.0105451,"row":{"Type":"L","Air temperature":301.6,"Process temperature":310.2,"Rotational speed":1384,"Torque":57.1,"Tool wear":68,"Machine failure":0}},{"name":"False alarm example","score":0.5519021,"row":{"Type":"H","Air temperature":300.6,"Process temperature":309.4,"Rotational speed":1463,"Torque":49.2,"Tool wear":235,"Machine failure":0}},{"name":"Likely failure","score":0.9188498,"row":{"Type":"L","Air temperature":302.2,"Process temperature":310.6,"Rotational speed":1348,"Torque":48.4,"Tool wear":161,"Machine failure":1}},{"name":"Missed failure example","score":0.2159569,"row":{"Type":"L","Air temperature":302.7,"Process temperature":310.5,"Rotational speed":1446,"Torque":40.9,"Tool wear":211,"Machine failure":1}}]}</script>
+<script>
+const projectIds = ['rag','supplier','healthbot','predictguard'];
+const get = id => document.getElementById(id);
+function openProject() {
+  const id = location.hash.slice(1);
+  const active = projectIds.includes(id) ? id : 'rag';
+  projectIds.forEach(project => {
+    get(project).hidden = project !== active;
+    const link = document.querySelector('nav a[href="#'+project+'"]');
+    if (project === active) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  });
+}
+window.addEventListener('hashchange',openProject);
+openProject();
+
+function textElement(tag, text, className) {
+  const element = document.createElement(tag);
+  element.textContent = text;
+  if (className) element.className = className;
+  return element;
+}
+function card(label, value) {
+  const el=textElement('div',label,'tile');
+  el.append(textElement('b',value));
+  return el;
+}
+
+const docs = [
+  {id:'SEC-01',title:'Lost equipment',text:'Report a lost or stolen company laptop or mobile device to the security desk within one hour of discovery. Use the incident hotline outside working hours.'},
+  {id:'EXP-02',title:'Business expenses',text:'Submit expense claims with itemized receipts in the finance portal within thirty calendar days. The cost-center manager reviews each business reimbursement request.'},
+  {id:'IAM-03',title:'Production access',text:'Production system access requires written approval from the system owner. Temporary access expires after eight hours unless renewed by the owner.'},
+  {id:'DOC-04',title:'Document retention',text:'Retain signed vendor contracts for seven years after termination. Store the final copies in the controlled document archive.'},
+  {id:'SEC-05',title:'Incident notification',text:'Notify the security desk promptly when a company account is suspected of unauthorized access. Note the incident time and the affected account.'}
+];
+const stop = new Set('a an and are at be can do for from how i in is it must of on or should the to what when where which who why will with'.split(' '));
+const related = {missing:'lost',stolen:'lost',reporting:'report',reimburse:'reimbursement',claim:'claims',approves:'approval',approve:'approval',retention:'retain',notebook:'laptop',phone:'mobile',notify:'report'};
+const terms = text => (text.toLowerCase().match(/[a-z0-9]+/g) || []).filter(token => !stop.has(token));
+const tokens = docs.map(d=>terms(d.title+' '+d.text));
+const meanLength = tokens.reduce((sum,t)=>sum+t.length,0)/tokens.length;
+function sparse(query, list) {
+  return query.reduce((sum,term)=>{
+    const frequency=list.filter(x=>x===term).length;
+    if (!frequency) return sum;
+    const frequencyAcross = tokens.filter(t=>t.includes(term)).length;
+    return sum + Math.log(1+(tokens.length-frequencyAcross+.5)/(frequencyAcross+.5)) *
+      frequency*2.2/(frequency+1.2*(.25+.75*list.length/meanLength));
+  },0);
+}
+function synonymScore(query,list) {
+  const expanded=new Set(list.map(t=>related[t]||t));
+  return new Set(query.map(t=>related[t]||t).filter(t=>expanded.has(t))).size;
+}
+function retrieve(question) {
+  const query = [...new Set(terms(question))];
+  const ranking = scorer => tokens.map((list,i)=>({i,score:scorer(query,list)})).filter(d=>d.score>0).sort((a,b)=>b.score-a.score||a.i-b.i);
+  const bm=ranking(sparse), synonyms=ranking(synonymScore);
+  const fused=docs.map((doc,i)=>{
+    const br=bm.findIndex(x=>x.i===i), sr=synonyms.findIndex(x=>x.i===i);
+    return {...doc,bm:br+1,synonym:sr+1,fused:(br<0?0:1/(61+br))+(sr<0?0:1/(61+sr))};
+  }).filter(d=>d.fused>0).sort((a,b)=>b.fused-a.fused);
+  return fused.slice(0,3);
+}
+function showRag(){
+  const output=get('rag-result');
+  const candidates=retrieve(get('query').value);
+  output.replaceChildren();
+  if(!candidates.length){
+    output.append(textElement('p','The sample policy library does not have enough evidence to answer this question.','warn'));
+    return;
+  }
+  output.append(textElement('h3','Top policy excerpt'),textElement('p',candidates[0].text+' ['+candidates[0].id+']'));
+  const detail=textElement('details','');
+  detail.append(textElement('summary','Inspect retrieval ranks'));
+  candidates.forEach(d=>detail.append(textElement('div',d.id+' · '+d.title+' · BM25 rank '+(d.bm||'—')+' · Synonym rank '+(d.synonym||'—')+' · RRF '+d.fused.toFixed(4),'evidence')));
+  output.append(detail);
+}
+get('rag-form').addEventListener('submit',event=>{event.preventDefault();showRag();});
+document.querySelectorAll('.preset').forEach(btn=>btn.addEventListener('click',()=>{get('query').value=btn.dataset.query;showRag();}));
+showRag();
+
+const cases={clear:{screen:'clear',overdue:8},match:{screen:'match',overdue:9},unknown:{screen:'unknown',overdue:13},overdue:{screen:'clear',overdue:24}};
+let currentAssessment=null;
+function assess(c){
+  if(c.screen==='match') return ['Blocked','screening-match-v1','Screening policy blocks approval.'];
+  if(c.screen==='unknown') return ['Investigate','screening-unknown-v1','Screening policy requires investigation before approval.'];
+  if(c.overdue>=20) return ['High risk','overdue-20-v1','Payment policy sends overdue balances of 20% or more to high-risk review.'];
+  return ['Low risk','default-low-v1','Screening is clear and overdue balances are below the review threshold.'];
+}
+function resetSupplier(){
+  currentAssessment=null;
+  get('supplier-result').replaceChildren();
+  get('approve').disabled=true;
+  get('reject').disabled=true;
+  get('decision').textContent='';
+}
+get('supplier-case').addEventListener('change',resetSupplier);
+get('assess').addEventListener('click',()=>{
+  const c=cases[get('supplier-case').value];
+  currentAssessment=assess(c);
+  const [tier,rule,policy]=currentAssessment;
+  const grid=textElement('div','','grid');
+  grid.append(card('Screening',c.screen),card('Overdue invoices',c.overdue+'%'),card('Risk tier',tier));
+  get('supplier-result').replaceChildren(textElement('h3','Evidence and rule'),grid,textElement('p',policy+' ['+rule+']'));
+  get('approve').disabled=['Blocked','Investigate'].includes(tier);
+  get('reject').disabled=false;
+  get('decision').textContent='Waiting for reviewer.';
+});
+function decide(approval){
+  if(!currentAssessment || get(approval?'approve':'reject').disabled) return;
+  get('decision').textContent=approval?'Demo review recorded as approved.':'Demo review recorded as rejected.';
+  get('approve').disabled=true;
+  get('reject').disabled=true;
+}
+get('approve').addEventListener('click',()=>decide(true));
+get('reject').addEventListener('click',()=>decide(false));
+
+const lessons={
+  visit:{title:'Bring the details you want to discuss',body:'Write down your concerns and questions. Bring a list of medicines, vitamins and supplements. If you plan to discuss a symptom, note when it started and how it has changed.',source:'https://medlineplus.gov/ency/patientinstructions/000860.htm',question:'Which list is helpful to bring to your appointment?',options:['Only medicines prescribed by this doctor','All medicines, vitamins and supplements you take','Only items you bought recently'],answer:1,feedback:'A complete list helps the clinician understand what you currently take.'},
+  followup:{title:'Make a plan you can refer to later',body:'Ask what to do next and when to follow up. Take notes or ask for written instructions. Let your clinician know if something is unclear before you leave.',source:'https://medlineplus.gov/talkingwithyourdoctor.html',question:'What can you do if the next steps are unclear?',options:['Write down a guess and follow it','Wait until the next appointment','Ask the clinician to explain and write down the plan'],answer:2,feedback:'Clarifying the plan while you are there gives you something reliable to refer back to.'}
+};
+function renderLesson(){
+  const lesson=lessons[get('health-topic').value];
+  const link=textElement('a','MedlinePlus source');
+  link.href=lesson.source;link.target='_blank';link.rel='noopener noreferrer';
+  get('health-summary').replaceChildren(textElement('h3',lesson.title),textElement('p',lesson.body),link);
+  const fields=get('quiz-options');
+  fields.replaceChildren(textElement('legend',lesson.question));
+  lesson.options.forEach((choice,index)=>{
+    const label=document.createElement('label');
+    const input=document.createElement('input');
+    input.type='radio';input.name='answer';input.value=index;input.required=true;
+    label.append(input,document.createTextNode(choice));fields.append(label);
+  });
+  get('quiz-result').replaceChildren();
+}
+get('health-topic').addEventListener('change',renderLesson);
+get('quiz').addEventListener('submit',event=>{
+  event.preventDefault();
+  const selected=Number(new FormData(event.currentTarget).get('answer'));
+  const lesson=lessons[get('health-topic').value];
+  get('quiz-result').replaceChildren(textElement('p',(selected===lesson.answer?'Correct. ':'Try again. ')+lesson.feedback));
+});
+renderLesson();
+
+const model=JSON.parse(get('model-data').textContent);
+for(const [index,sample] of model.samples.entries()){
+  const option=textElement('option',sample.name);option.value=index;get('machine').append(option);
+}
+function renderMachine(){
+  const sample=model.samples[Number(get('machine').value)];
+  const threshold=Number(get('threshold').value);
+  const alert=sample.score>=threshold;
+  get('threshold-label').textContent=threshold.toFixed(2);
+  const grid=textElement('div','','grid');
+  grid.append(card('Recorded model score',sample.score.toFixed(4)),card('Threshold decision',alert?'Flagged':'Not flagged'),card('Synthetic dataset label',sample.row['Machine failure']?'Failure':'No failure'));
+  const readings=textElement('div','','grid');
+  Object.entries(sample.row).filter(([k])=>k!=='Machine failure').forEach(([k,v])=>readings.append(card(k,String(v))));
+  get('machine-result').replaceChildren(textElement('h3','Recorded result · '+model.model),grid,textElement('h3','Machine readings'),readings);
+}
+get('machine').addEventListener('change',renderMachine);
+get('threshold').addEventListener('input',renderMachine);
+for (const [label,metric] of [['Average precision','average_precision'],['Precision','precision'],['Recall','recall'],['F1','f1']]) get('benchmark').append(card(label,model.metrics[metric].toFixed(4)));
+renderMachine();
+</script>
+</body>
+</html>

@@ -37,6 +37,36 @@
 .health-zoom-head{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:var(--panel);border-bottom:1px solid var(--border)}
 .health-zoom-head h3{margin:0}
 @media(max-width:740px){.health-grid{grid-template-columns:1fr}.health-box{padding:13px}}
+
+.walk-intro{max-width:66ch;color:var(--muted)}
+.walk-prompt{padding:9px 13px;margin:13px 0;border-inline-start:3px solid var(--mint);background:#92f3cf0b;color:var(--muted);font-size:.92rem}
+.walk-prompt strong{color:var(--text)}
+.walk-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:0;margin:14px 0;list-style:none}
+.walk-flow li{position:relative;min-width:0;padding:10px 12px;border:1px solid var(--border);border-radius:9px;background:var(--bg)}
+.walk-flow li+li::before{content:"›";position:absolute;left:-13px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:1.15rem}
+.walk-flow strong,.walk-flow span{display:block;overflow-wrap:anywhere}
+.walk-flow strong{font-size:.9rem;line-height:1.3}
+.walk-flow span{font-size:.81rem;line-height:1.38;color:var(--muted);margin-top:4px}
+.walk-flow [data-tone="ok"]{border-color:var(--mint)}
+.walk-flow [data-tone="warn"]{border-color:var(--warn)}
+.walk-note{color:var(--muted);margin-top:14px;font-size:.88rem}
+.walk-note strong{color:var(--text)}
+.walk-subtitle{font-size:1rem;margin:17px 0 7px}
+.walk-ranks{width:100%;margin-top:8px}
+.walk-ranks th,.walk-ranks td{font-size:.84rem;padding:6px 8px}
+.walk-bar{display:block;width:100%;min-width:64px;height:7px;margin-top:2px;accent-color:var(--mint)}
+.walk-meter{padding:11px 12px;border:1px solid var(--border);border-radius:9px;margin:12px 0}
+.walk-meter-label,.walk-scale{display:flex;justify-content:space-between;gap:7px 12px;flex-wrap:wrap}
+.walk-meter-label{font-size:.86rem}
+.walk-meter-label span,.walk-scale{color:var(--muted)}
+.walk-track{position:relative;height:10px;margin:9px 0 4px;border-radius:999px;background:#283a3b}
+.walk-fill{position:absolute;inset:0 auto 0 0;width:var(--score);background:var(--mint);border-radius:999px}
+.walk-tick{position:absolute;top:-4px;bottom:-4px;left:var(--cutoff);width:2px;background:var(--warn);transform:translateX(-1px)}
+.walk-scale{font-size:.75rem}
+.walk-matrix td{min-width:100px}
+.walk-matrix tbody td{background:#92f3cf0a}
+.walk-matrix tbody td.walk-error{background:#ffcc9515;color:var(--warn)}
+@media(max-width:560px){.walk-flow{grid-template-columns:1fr;gap:8px}.walk-flow li+li::before{display:none}.walk-ranks th,.walk-ranks td{padding:5px}.controls label{min-width:min(215px,100%)}}
 </style>
 </head>
 <body>
@@ -47,18 +77,32 @@
 </nav>
 <section id="rag" class="panel">
 <div class="top"><h2>Enterprise Hybrid RAG</h2><a href="https://github.com/Shanu1110/Enterprise-Hybrid-RAG-System" target="_blank" rel="noopener noreferrer">GitHub repository</a></div>
-<p class="sub">Search five fictional policies. This browser demo fuses BM25 and synonym-based rankings with reciprocal rank fusion, then returns a cited excerpt.</p>
+<p class="walk-intro">Find an answer in company policy and show the passage it came from.</p>
+<ol class="walk-flow" id="rag-flow" aria-label="Demo workflow">
+  <li><strong>Ask a policy question</strong><span>Example loaded</span></li>
+  <li><strong>Rank the passages</strong><span>Two search methods</span></li>
+  <li><strong>Show evidence</strong><span>Cite a policy or abstain</span></li>
+</ol>
+<p class="walk-prompt"><strong>Try this:</strong> Compare <b>Expense claim</b> with <b>Unanswerable query</b> to see when the demo answers and when it abstains.</p>
 <form id="rag-form" class="controls"><label>Question<input id="query" maxlength="160" required value="When must I report a lost device?"></label><button>Retrieve evidence</button></form>
 <div class="controls"><button type="button" class="secondary preset" data-query="How do I claim a business expense?">Expense claim</button><button type="button" class="secondary preset" data-query="Who can approve production access?">Production access</button><button type="button" class="secondary preset" data-query="What is the weather in Kolkata?">Unanswerable query</button></div>
 <div id="rag-result" class="output" aria-live="polite"></div>
+<p class="walk-note"><strong>How this demo works:</strong> BM25 and synonym-based search rank five fictional policies. Reciprocal rank fusion combines the lists. The result quotes a policy directly.</p>
 </section>
 <section id="supplier" class="panel" hidden>
 <div class="top"><h2>Supplier Intelligence</h2><a href="https://github.com/Shanu1110/Supplier-Intelligence-Agentic-System" target="_blank" rel="noopener noreferrer">GitHub repository</a></div>
-<p class="sub">Select a fictional ERP case, inspect the rule and policy evidence, then act as the human reviewer in this local simulation.</p>
+<p class="walk-intro">Use ERP and screening evidence to route supplier approvals to a human reviewer.</p>
+<ol class="walk-flow" id="supplier-flow" aria-label="Demo workflow">
+  <li><strong>Load supplier evidence</strong><span>Fictional ERP record</span></li>
+  <li><strong>Apply a risk rule</strong><span>Awaiting assessment</span></li>
+  <li><strong>Record human review</strong><span>Awaiting assessment</span></li>
+</ol>
+<p class="walk-prompt"><strong>Try this:</strong> Select <b>Screening match</b>, then run the assessment. The policy disables approval and leaves rejection available.</p>
 <div class="controls"><label>Supplier scenario<select id="supplier-case"><option value="clear">SUP-001 · Clear screening</option><option value="match">SUP-002 · Screening match</option><option value="unknown">SUP-003 · Screening unknown</option><option value="overdue">Sample · High overdue balance</option></select></label><button id="assess">Run assessment</button></div>
 <div id="supplier-result" class="output" aria-live="polite"></div>
 <div class="controls"><button id="approve" disabled>Approve</button><button id="reject" class="secondary" disabled>Reject</button></div>
 <p id="decision" aria-live="polite"></p>
+<p class="walk-note"><strong>How this demo works:</strong> A browser simulation applies the rules in the original policy workflow. The project uses LangGraph, CrewAI and MCP for orchestration and evidence retrieval.</p>
 </section>
 <section id="healthbot" class="panel" hidden>
 <div class="top">
@@ -70,6 +114,12 @@
 </div>
 <p class="sub health-intro">HealthBot turns sourced health information into plain-language lessons and checks what the reader understood.</p>
 <ul class="health-stack" aria-label="Notebook technology stack"><li>LangGraph</li><li>LangChain</li><li>Tavily Search</li><li>Jupyter</li></ul>
+<ol class="walk-flow" id="health-flow-demo" aria-label="Demo workflow">
+  <li><strong>Choose a topic</strong><span>Sample lesson selected</span></li>
+  <li><strong>Read the evidence</strong><span>MedlinePlus source</span></li>
+  <li><strong>Check understanding</strong><span>Awaiting an answer</span></li>
+</ol>
+<p class="walk-prompt"><strong>Try this:</strong> Answer the lesson quiz, then expand the notebook diagram to see where the full project validates topics and grades responses.</p>
 <div class="health-grid">
   <div class="health-box">
     <h3>Try a sample lesson</h3>
@@ -109,11 +159,19 @@
 </section>
 <section id="predictguard" class="panel" hidden>
 <div class="top"><h2>PredictGuard AI</h2><a href="https://github.com/Shanu1110/PredictGuard-AI" target="_blank" rel="noopener noreferrer">GitHub repository</a></div>
-<p class="sub">Replay recorded scores from the tuned LightGBM model on synthetic machine readings. Change the threshold to see how the alert decision changes.</p>
+<p class="walk-intro">Flag potential equipment failures from sensor readings and show how a threshold changes the decision.</p>
+<ol class="walk-flow" id="predict-flow" aria-label="Demo workflow">
+  <li><strong>Load machine readings</strong><span>Synthetic dataset row</span></li>
+  <li><strong>Read the model score</strong><span>Recorded LightGBM result</span></li>
+  <li><strong>Compare the cutoff</strong><span>Alert or no alert</span></li>
+</ol>
+<p class="walk-prompt"><strong>Try this:</strong> Choose <b>Missed failure example</b> and lower the threshold to 0.20. The alert changes while the recorded model score stays fixed.</p>
 <div class="controls"><label>Sample<select id="machine"></select></label><label>Alert threshold <span id="threshold-label"></span><input id="threshold" type="range" min="0" max="1" step="0.01" value="0.5"></label></div>
 <div id="machine-result" class="output" aria-live="polite"></div>
-<p class="sub">Benchmark from the project’s previously inspected synthetic holdout. Use these scores as a portfolio demonstration.</p>
+<h3 class="walk-subtitle">Holdout results</h3>
+<p class="walk-note">These are the project’s fixed benchmark results at a 0.50 threshold on a previously inspected synthetic holdout. The slider above changes only the selected example.</p>
 <div id="benchmark" class="grid"></div>
+<div id="benchmark-matrix" class="table-wrap"></div>
 </section>
 <footer><a href="https://shanu1110.github.io/Portfolio-Shanu/" target="_blank" rel="noopener noreferrer">Shanu’s portfolio</a></footer>
 </main>
@@ -144,6 +202,29 @@ function card(label, value) {
   const el=textElement('div',label,'tile');
   el.append(textElement('b',value));
   return el;
+}
+
+function updateFlow(id, steps){
+  const nodes=get(id).querySelectorAll('li');
+  steps.forEach(([value,tone],i)=>{
+    nodes[i].querySelector('span').textContent=value;
+    nodes[i].dataset.tone=tone;
+  });
+}
+
+function scoreTrack(label, score, cutoff){
+  const figure=textElement('div','','walk-meter');
+  const heading=textElement('div','','walk-meter-label');
+  heading.append(textElement('strong',label),textElement('span','Value '+(score*100).toFixed(1)+'% · Cutoff '+(cutoff*100).toFixed(0)+'%'));
+  const track=textElement('div','','walk-track');
+  track.setAttribute('aria-hidden','true');
+  track.style.setProperty('--score',(score*100)+'%');
+  track.style.setProperty('--cutoff',(cutoff*100)+'%');
+  track.append(textElement('span','','walk-fill'),textElement('span','','walk-tick'));
+  const scale=textElement('div','','walk-scale');
+  scale.append(textElement('span','0%'),textElement('span','Mint bar = value · amber line = cutoff'),textElement('span','100%'));
+  figure.append(heading,track,scale);
+  return figure;
 }
 
 const docs = [
@@ -183,17 +264,44 @@ function retrieve(question) {
 }
 function showRag(){
   const output=get('rag-result');
-  const candidates=retrieve(get('query').value);
+  const question=get('query').value.trim();
+  const candidates=retrieve(question);
   output.replaceChildren();
+  updateFlow('rag-flow',[
+    [question?'Question submitted':'No question','ok'],
+    [candidates.length ? 'Ranked results shown below':'No matching passage',candidates.length?'ok':'warn'],
+    [candidates.length ? 'Source '+candidates[0].id:'Abstained',candidates.length?'ok':'warn']
+  ]);
   if(!candidates.length){
-    output.append(textElement('p','The sample policy library does not have enough evidence to answer this question.','warn'));
+    output.append(textElement('h3','Insufficient evidence'),textElement('p','The sample policies do not contain a matching passage.','warn'));
     return;
   }
-  output.append(textElement('h3','Top policy excerpt'),textElement('p',candidates[0].text+' ['+candidates[0].id+']'));
-  const detail=textElement('details','');
-  detail.append(textElement('summary','Inspect retrieval ranks'));
-  candidates.forEach(d=>detail.append(textElement('div',d.id+' · '+d.title+' · BM25 rank '+(d.bm||'—')+' · Synonym rank '+(d.synonym||'—')+' · RRF '+d.fused.toFixed(4),'evidence')));
-  output.append(detail);
+  const top=candidates[0];
+  output.append(textElement('h3','Cited result · '+top.title),textElement('p',top.text+' ['+top.id+']'));
+  const wrap=textElement('div','','table-wrap');
+  const table=textElement('table','','walk-ranks');
+  const head=table.createTHead().insertRow();
+  for(const label of ['Policy','BM25 rank','Synonym rank','Combined score']){
+    const cell=textElement('th',label);
+    cell.scope='col';
+    head.append(cell);
+  }
+  const body=table.createTBody();
+  for(const result of candidates){
+    const row=body.insertRow();
+    for(const value of [result.id+' · '+result.title,result.bm||'—',result.synonym||'—']){
+      row.insertCell().textContent=value;
+    }
+    const fused=row.insertCell();
+    const score=result.fused.toFixed(4);
+    const bar=textElement('meter','','walk-bar');
+    bar.max=2/61;
+    bar.value=result.fused;
+    bar.setAttribute('aria-label','Combined rank score '+score);
+    fused.append(textElement('span',score),bar);
+  }
+  wrap.append(table);
+  output.append(wrap);
 }
 get('rag-form').addEventListener('submit',event=>{event.preventDefault();showRag();});
 document.querySelectorAll('.preset').forEach(btn=>btn.addEventListener('click',()=>{get('query').value=btn.dataset.query;showRag();}));
@@ -213,22 +321,35 @@ function resetSupplier(){
   get('approve').disabled=true;
   get('reject').disabled=true;
   get('decision').textContent='';
+  updateFlow('supplier-flow',[['Scenario selected','ok'],['Awaiting assessment',''],['Awaiting assessment','']]);
 }
 get('supplier-case').addEventListener('change',resetSupplier);
-get('assess').addEventListener('click',()=>{
+function runAssessment(){
   const c=cases[get('supplier-case').value];
   currentAssessment=assess(c);
   const [tier,rule,policy]=currentAssessment;
   const grid=textElement('div','','grid');
   grid.append(card('Screening',c.screen),card('Overdue invoices',c.overdue+'%'),card('Risk tier',tier));
-  get('supplier-result').replaceChildren(textElement('h3','Evidence and rule'),grid,textElement('p',policy+' ['+rule+']'));
-  get('approve').disabled=['Blocked','Investigate'].includes(tier);
+  get('supplier-result').replaceChildren(
+    textElement('h3','Evidence and rule'),grid,textElement('p',policy+' ['+rule+']'),
+    scoreTrack('Overdue invoice share',c.overdue/100,.20)
+  );
+  const blocksApproval=['Blocked','Investigate'].includes(tier);
+  get('approve').disabled=blocksApproval;
   get('reject').disabled=false;
-  get('decision').textContent='Waiting for reviewer.';
-});
+  get('decision').textContent=blocksApproval?'Approval unavailable for this case.':'Waiting for reviewer.';
+  updateFlow('supplier-flow',[
+    ['ERP and screening loaded','ok'],
+    [tier,tier==='Low risk'?'ok':'warn'],
+    [blocksApproval?'Rejection only':'Awaiting decision',blocksApproval?'warn':'']
+  ]);
+}
+get('assess').addEventListener('click',runAssessment);
+runAssessment();
 function decide(approval){
   if(!currentAssessment || get(approval?'approve':'reject').disabled) return;
   get('decision').textContent=approval?'Demo review recorded as approved.':'Demo review recorded as rejected.';
+  updateFlow('supplier-flow',[['ERP and screening loaded','ok'],[currentAssessment[0],currentAssessment[0]==='Low risk'?'ok':'warn'],[approval?'Approved':'Rejected',approval?'ok':'warn']]);
   get('approve').disabled=true;
   get('reject').disabled=true;
 }
@@ -262,15 +383,21 @@ function renderLesson(){
     label.append(input,document.createTextNode(choice));fields.append(label);
   });
   get('quiz-result').replaceChildren();
+  updateFlow('health-flow-demo',[['Sample lesson loaded','ok'],['MedlinePlus source shown','ok'],['Awaiting an answer','']]);
 }
 get('health-topic').addEventListener('change',renderLesson);
-get('quiz-options').addEventListener('change',()=>get('quiz-result').replaceChildren());
+get('quiz-options').addEventListener('change',()=>{
+  get('quiz-result').replaceChildren();
+  updateFlow('health-flow-demo',[['Sample lesson loaded','ok'],['MedlinePlus source shown','ok'],['Answer selected','']]);
+});
 get('quiz').addEventListener('submit',event=>{
   event.preventDefault();
   const selected=Number(new FormData(event.currentTarget).get('answer'));
   const lesson=lessons[get('health-topic').value];
   const result=get('quiz-result');
-  if(selected===lesson.answer){
+  const correct=selected===lesson.answer;
+  updateFlow('health-flow-demo',[['Sample lesson loaded','ok'],['MedlinePlus source shown','ok'],[correct?'Correct answer':'Try another answer',correct?'ok':'warn']]);
+  if(correct){
     result.replaceChildren(textElement('strong','Correct','badge'),textElement('p',lesson.feedback));
   } else {
     result.replaceChildren(textElement('strong','Try again','warn'),textElement('p','Review the lesson above, then select another answer.'));
@@ -287,15 +414,51 @@ function renderMachine(){
   const threshold=Number(get('threshold').value);
   const alert=sample.score>=threshold;
   get('threshold-label').textContent=threshold.toFixed(2);
+  const failure=Boolean(sample.row['Machine failure']);
+  const status=alert?(failure?'Failure flagged':'False alarm'):(failure?'Missed failure':'No alert needed');
+  updateFlow('predict-flow',[
+    [sample.name,'ok'],
+    ['Score '+sample.score.toFixed(4),'ok'],
+    [status,alert!==failure?'warn':'ok']
+  ]);
   const grid=textElement('div','','grid');
-  grid.append(card('Recorded model score',sample.score.toFixed(4)),card('Threshold decision',alert?'Flagged':'Not flagged'),card('Synthetic dataset label',sample.row['Machine failure']?'Failure':'No failure'));
+  grid.append(card('Recorded model score',sample.score.toFixed(4)),card('Threshold decision',alert?'Flagged':'Not flagged'),card('Synthetic dataset label',failure?'Failure':'No failure'));
   const readings=textElement('div','','grid');
   Object.entries(sample.row).filter(([k])=>k!=='Machine failure').forEach(([k,v])=>readings.append(card(k,String(v))));
-  get('machine-result').replaceChildren(textElement('h3','Recorded result · '+model.model),grid,textElement('h3','Machine readings'),readings);
+  get('machine-result').replaceChildren(
+    textElement('h3','Recorded result · '+model.model),grid,
+    scoreTrack('Model score vs alert threshold',sample.score,threshold),
+    textElement('p',status+'. Compare the decision with the synthetic label.'),
+    textElement('h3','Machine readings'),readings
+  );
 }
 get('machine').addEventListener('change',renderMachine);
 get('threshold').addEventListener('input',renderMachine);
 for (const [label,metric] of [['Average precision','average_precision'],['Precision','precision'],['Recall','recall'],['F1','f1']]) get('benchmark').append(card(label,model.metrics[metric].toFixed(4)));
+const matrix=textElement('table','','walk-ranks walk-matrix');
+matrix.createCaption().textContent='Confusion matrix at the recorded benchmark threshold';
+const matrixHead=matrix.createTHead().insertRow();
+for(const label of ['Actual outcome','No alert','Alert']){
+  const cell=textElement('th',label);
+  cell.scope='col';
+  matrixHead.append(cell);
+}
+const matrixBody=matrix.createTBody();
+for(const [label,counts,errorColumn] of [
+  ['No failure',[model.metrics.true_negatives,model.metrics.false_positives],1],
+  ['Failure',[model.metrics.false_negatives,model.metrics.true_positives],0]
+]){
+  const row=matrixBody.insertRow();
+  const name=textElement('th',label);
+  name.scope='row';
+  row.append(name);
+  counts.forEach((count,index)=>{
+    const cell=row.insertCell();
+    cell.textContent=count.toLocaleString('en-US');
+    if(index===errorColumn) cell.classList.add('walk-error');
+  });
+}
+get('benchmark-matrix').append(matrix);
 renderMachine();
 </script>
 </body>

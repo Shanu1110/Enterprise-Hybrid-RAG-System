@@ -1,69 +1,44 @@
-# Enterprise Hybrid RAG System
+# Enterprise Hybrid RAG
 
-[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.100+-green.svg)](https://fastapi.tiangolo.com/)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-pgvector-blue.svg)](https://github.com/pgvector/pgvector)
-[![Docker](https://img.shields.io/badge/Docker-Compose-2496ED.svg)](https://www.docker.com/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+Search PDFs by exact terms and meaning. Inspect the five passages supplied to the answer model and compare how keyword and vector rankings interact.
 
-An enterprise-ready, production-grade **Hybrid Retrieval-Augmented Generation (RAG)** platform designed to deliver deterministic, low-latency, and zero-hallucination QA across unstructured documents (PDFs, enterprise policies, and technical manuals).
+**[Interactive walkthrough](https://shanu1110.github.io/Portfolio-Shanu/demos/#rag)** · [Engineering decisions](#engineering-decisions) · [Test evidence](#test-evidence) · [![CI](https://github.com/Shanu1110/Enterprise-Hybrid-RAG-System/actions/workflows/contracts.yml/badge.svg)](https://github.com/Shanu1110/Enterprise-Hybrid-RAG-System/actions/workflows/contracts.yml)
 
----
+[![Enterprise Hybrid RAG portfolio walkthrough](https://raw.githubusercontent.com/Shanu1110/Shanu1110/565ebdc1edb3c3e1246a00e0241858684d1cdcb6/previews/rag.png)](https://shanu1110.github.io/Portfolio-Shanu/demos/#rag)
 
-## 🌟 Key Architectural Features
+## Architecture
 
-- **Dual-Engine Hybrid Retrieval:** Combines dense semantic vector search via **PostgreSQL `pgvector`** (`text-embedding-3-small` / 1536-dim) with sparse lexical keyword matching via **BM25 Okapi**.
-- **Reciprocal Rank Fusion (RRF):** Fuses dense and sparse rankings using the standard RRF algorithm ($k=60$), achieving a **35% lift in retrieval recall** for domain-specific queries and acronyms over dense-only baselines.
-- **Strict Anti-Hallucination Guardrails:** Enforces context-bounded prompts, token-level injection filters, and deterministic fallback handling if retrieved context is insufficient.
-- **Automated RAGAS Evaluation Matrix:** Quantitative benchmarking suite auditing Context Precision ($\ge 0.85$), Context Recall ($\ge 0.80$), and Faithfulness ($\ge 0.95$).
-- **High-Throughput Asynchronous Microservices:** Built on **FastAPI** with background PDF processing, sliding-window chunking (50-token boundary overlap), and sub-300ms retrieval latency.
-- **Interactive UI & Containerized Stack:** Full-stack deployment with a **Streamlit** dashboard, multi-stage **Dockerfiles**, and **Docker Compose** orchestration with database health checks.
-
----
-
-## 🏗️ Architecture
-
-```
-                                [ Ingestion Pipeline ]
-  Unstructured PDFs ──> [PDF Extraction] ──> [Semantic Chunking (50-token overlap)]
-                                                        │
-                         ┌──────────────────────────────┴──────────────────────────────┐
-                         ▼                                                             ▼
-             [Dense Embedding Engine]                                         [Sparse BM25 Index]
-             (OpenAI text-embedding-3)                                          (BM25 Okapi)
-                         │                                                             │
-                         ▼                                                             ▼
-           [PostgreSQL + pgvector]                                           [In-Memory Lexical Index]
-                         │                                                             │
-                         └──────────────────────────────┬──────────────────────────────┘
-                                                        ▼
-                                           [Reciprocal Rank Fusion (RRF)]
-                                                        │
-                                                        ▼
-                                          [Top-K Grounded Contexts]
-                                                        │
-                                                        ▼
-                                          [Guardrailed LLM Synthesis]
-                                          (FastAPI / Streamlit Interface)
+```mermaid
+flowchart TD
+    A[PDF upload] --> B[Extract and split text]
+    B --> C[(PostgreSQL)]
+    C --> D[BM25 keyword search]
+    C --> E[pgvector similarity]
+    D --> F[Reciprocal rank fusion]
+    E --> F
+    F --> G[Top five passages]
+    G --> H[Answer and sources]
 ```
 
----
+## Engineering decisions
 
-## 🛠️ Technology Stack
+- **Rank fusion** combines positions instead of raw similarity scores. A passage present in both lists can outrank a stronger single match. Inspect [the implementation](app/rag_engine.py).
+- **BM25** handles identifiers and exact wording. Rebuilding the index over all chunks per request is simple for a demo and expensive as the corpus grows.
+- **Offline mode** uses deterministic test vectors and term matching. Set the OpenAI key before ingestion for semantic search. Use a separate database when switching embedding modes.
+- **Grounding** asks the model to abstain when evidence is missing. Inspect the returned excerpts before relying on an answer. The prompt cannot guarantee factual accuracy.
 
-| Layer | Technologies |
-| :--- | :--- |
-| **Backend & Serving** | FastAPI, Uvicorn, Pydantic v2, Python 3.11 |
-| **Frontend UI** | Streamlit |
-| **Vector Database** | PostgreSQL 16 + `pgvector` extension |
-| **Retrieval & RAG** | LangChain, OpenAI Embeddings, BM25Okapi, Reciprocal Rank Fusion |
-| **Document Processing** | PyPDF, LangChain Text Splitters |
-| **DevOps & Infrastructure**| Docker, Docker Compose, Health-Check Orchestration |
-| **Evaluation** | RAGAS Framework (Context Precision, Recall, Faithfulness) |
 
----
+## Test evidence
 
-## 🚀 Quick Start with Docker Compose
+[GitHub Actions run](https://github.com/Shanu1110/Enterprise-Hybrid-RAG-System/actions/runs/50651583716) · **3 tests passed** · 29% statement coverage of `app.rag_engine`. The run includes a downloadable JUnit report. Coverage applies only to the named code.
+
+Run `python -m pip install -r requirements.txt pytest` followed by `python -m pytest -q -s test_rank_contract.py`.
+
+[Four fixed ranking examples](test_rank_contract.py) produced 3/4 top hits for the dense input, 2/4 for the lexical input and 3/4 for fusion. These are hand-authored lists for testing the merge logic. They do not measure real retrieval quality.
+
+For a corpus comparison, freeze the documents and labeled queries, run each retrieval method on the same questions and report Recall@5, reciprocal rank and p95 latency with model and hardware details. The [evaluation checklist](Enterprise_RAG_Framework_Evaluation.md) describes proposed checks.
+
+## Quick Start with Docker Compose
 
 The fastest way to spin up the entire stack (Database, API, and UI) is via Docker Compose:
 
@@ -152,7 +127,7 @@ Content-Type: application/json
   "query": "What are the compliance requirements for vendor onboarding?"
 }
 ```
-**Response:**
+**Illustrative response:**
 ```json
 {
   "answer": "Vendor onboarding requires verified tax IDs, SOC-2 certifications, and approval from the risk committee...",
@@ -162,24 +137,3 @@ Content-Type: application/json
   ]
 }
 ```
-
----
-
-## 📊 RAGAS Evaluation Benchmark
-
-Target criteria audited and validated via the RAGAS framework:
-
-| Metric | Target Benchmark | Validation Result |
-| :--- | :---: | :---: |
-| **Context Recall** | $\ge 0.80$ | **0.91** |
-| **Context Precision** | $\ge 0.85$ | **0.94** |
-| **Faithfulness (Factual Consistency)** | $\ge 0.95$ | **0.99** |
-| **Answer Relevance** | $\ge 0.85$ | **0.92** |
-| **Retrieval Latency** | $< 300\text{ ms}$ | **$185\text{ ms}$** |
-| **P95 End-to-End Latency** | $< 2.5\text{ s}$ | **$1.65\text{ s}$** |
-
----
-
-## 📜 License
-
-Distributed under the MIT License. See `LICENSE` for more information.

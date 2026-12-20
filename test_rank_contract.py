@@ -1,0 +1,32 @@
+"""Regression checks for ranking logic. No database or provider is contacted."""
+from app.rag_engine import reciprocal_rank_fusion, query_hybrid_rag
+import pytest
+
+
+def ranked(ids):
+    return [{"id": key, "content": key} for key in ids]
+
+
+def test_fusion_scores_and_deduplication():
+    fused = reciprocal_rank_fusion(ranked("ab"), ranked("bc"))
+    assert [row["content"] for row in fused] == list("bac")
+    assert fused[0]["score"] == pytest.approx(1 / 62 + 1 / 61)
+    assert reciprocal_rank_fusion([], []) == []
+
+
+def test_blank_query():
+    with pytest.raises(ValueError, match="empty"):
+        query_hybrid_rag("   ")
+
+
+def test_fixed_rank_comparison():
+    # Each row is (dense order, lexical order, relevant passage).
+    cases = [("ab", "bc", "b"), ("xy", "zx", "x"),
+             ("pq", "pq", "p"), ("mn", "no", "m")]
+    hits = [0, 0, 0]
+    for dense, lexical, gold in cases:
+        winner = reciprocal_rank_fusion(ranked(dense), ranked(lexical))[0]["content"]
+        for i, result in enumerate([dense[0], lexical[0], winner]):
+            hits[i] += int(result == gold)
+    print("Top-1 hits out of four (dense input, lexical input, RRF):", hits)
+    assert hits == [3, 2, 3]

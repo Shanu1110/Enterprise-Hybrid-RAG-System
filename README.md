@@ -30,7 +30,7 @@ flowchart TD
 
 ## Test evidence
 
-[Earlier three-test GitHub Actions run](https://github.com/Shanu1110/Enterprise-Hybrid-RAG-System/actions/runs/50651583716) · **3 tests passed** · 29% statement coverage of `app.rag_engine`. The run includes a downloadable JUnit report. Coverage applies only to the named code.
+[GitHub Actions run](https://github.com/Shanu1110/Enterprise-Hybrid-RAG-System/actions/runs/50721336824) · **4 tests passed** on December 21, 2026. Three check ranking and input handling. The fourth checks reproducibility, scoring and the expected metrics on the labeled fixture. The run includes a downloadable JUnit report.
 
 Run `python -m pip install -r requirements.txt pytest` followed by `python -m pytest -q -s test_rank_contract.py`.
 
@@ -59,7 +59,7 @@ These are results on **24 fictional policy passages and 18 hand-labeled queries*
 
 The local vector baseline projects TF-IDF counts onto 12 singular vectors learned from the passages. Both methods use lowercase whitespace tokens. Ties keep corpus order. The application fusion function combines the top ten from each method with k=60. A query with no vocabulary overlap returns no hits and counts as a miss. For example, “how much vacation can i roll over” misses the annual leave passage. Fusion found more relevant passages overall, while BM25 put the first relevant result higher on average.
 
-This small development fixture checks ranking logic. It does **not** establish a 35% improvement over hosted embeddings. It excludes PDF ingestion, pgvector, provider calls and answer generation. Optional p95 measures only warm in-memory ranking across all three methods. It cannot support API latency, RAGAS or faithfulness claims. For those measurements use a separate labeled corpus, record provider and database settings, and retain raw results as described in the [evaluation checklist](Enterprise_RAG_Framework_Evaluation.md).
+This small development fixture checks ranking logic. The local LSA baseline uses only the supplied text, so these results cannot be generalized to hosted embeddings. It excludes PDF ingestion, pgvector, provider calls and answer generation. Optional p95 measures only warm in-memory ranking across all three methods. It cannot support API latency, RAGAS or faithfulness claims. For those measurements use a separate labeled corpus, record provider and database settings, and retain raw results as described in the [evaluation checklist](Enterprise_RAG_Framework_Evaluation.md).
 
 ## Quick Start with Docker Compose
 

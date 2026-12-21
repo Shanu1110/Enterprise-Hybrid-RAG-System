@@ -30,3 +30,24 @@ def test_fixed_rank_comparison():
             hits[i] += int(result == gold)
     print("Top-1 hits out of four (dense input, lexical input, RRF):", hits)
     assert hits == [3, 2, 3]
+
+
+def test_offline_retrieval_benchmark():
+    from benchmark_retrieval import DOCS, QUERIES, evaluate, score
+    assert score(["a", "b", "c"], {"b", "d"}) == (0.5, 0.5)
+    assert score(list("abcdef"), {"f"}) == (0, 0)
+    assert score([], {"d"}) == (0, 0)
+    assert len(set(DOCS.values())) == len(DOCS)
+    assert len({q for q, _ in QUERIES}) == len(QUERIES)
+    report = evaluate()
+    assert report == evaluate()
+    assert report["queries"] == 18 and report["passages"] == 24
+    for row in report["rows"]:
+        for ids in row["top5"].values():
+            assert set(ids) <= DOCS.keys()
+            assert len(ids) == len(set(ids)) <= 5
+    assert report["metrics"] == {
+        "lsa": {"recall@5": 0.8889, "mrr@5": 0.7917},
+        "bm25": {"recall@5": 0.8611, "mrr@5": 0.8472},
+        "rrf": {"recall@5": 0.9167, "mrr@5": 0.8352},
+    }
